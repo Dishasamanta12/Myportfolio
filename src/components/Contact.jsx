@@ -1,5 +1,4 @@
-// src/components/Contact.jsx
-
+import emailjs from "@emailjs/browser";
 import { useEffect, useRef, useState } from "react";
 
 const CONTACT_INFO = [
@@ -131,29 +130,44 @@ export default function Contact() {
   };
 
   /* ── Submit handler ── */
-  const handleSubmit = e => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const errs = validate();
+  const errs = validate();
 
-    if (Object.keys(errs).length) {
-      setErrors(errs);
-      return;
-    }
+  if (Object.keys(errs).length) {
+    setErrors(errs);
+    return;
+  }
 
-    setErrors({});
-    setStatus("sending");
+  setErrors({});
+  setStatus("sending");
 
-    /* Simulate async send */
+  try {
+    await emailjs.send(
+      "service_569sszq",
+      "template_c15qtqp",
+      {
+        from_name: form.name,
+        from_email: form.email,
+        subject: form.subject,
+        message: form.message,
+      },
+      "bHD3q1zsK4Jwd1T3u"
+    );
+
+    setStatus("success");
+    setForm(INITIAL_FORM);
+
     setTimeout(() => {
-      setStatus("success");
-      setForm(INITIAL_FORM);
+      setStatus("idle");
+    }, 4000);
 
-      setTimeout(() => {
-        setStatus("idle");
-      }, 4000);
-    }, 1800);
-  };
+  } catch (error) {
+    console.error(error);
+    setStatus("error");
+  }
+};
 
   const handleChange = e => {
     const { name, value } = e.target;
