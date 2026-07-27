@@ -54,7 +54,7 @@ const PROJECTS = [
       "TF-IDF Vectorizer",
       "Logistic Regression",
     ],
-    github: "https://github.com/Dishasamanta12/sms-spam-detection",
+    github: "https://github.com/Dishasamanta12/SMS-spam-detection",
   },
 
   {
@@ -69,7 +69,7 @@ const PROJECTS = [
       "NLP",
       "Scikit-learn",
     ],
-    github: "https://github.com/Dishasamanta12/ai-healthcare-chatbot",
+    github: "https://github.com/Dishasamanta12/Ai-healthcare-chatbot",
   },
 
   {
@@ -101,7 +101,7 @@ const PROJECTS = [
       "GitHub Pages",
       "AOS Library",
     ],
-    github: "https://github.com/Dishasamanta12/my-portfolio-website",
+    github: "https://github.com/Dishasamanta12/Myportfolio",
   },
 ];
 
