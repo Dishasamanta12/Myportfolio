@@ -1,24 +1,6 @@
 import { useEffect, useRef } from "react";
-import aboutImage from "../assets/about.jpg";
+import aboutImage from "../assets/hero.jpeg";
 
-const STATS = [
-  {
-    number: "3+",
-    label: "Years Experience",
-  },
-  {
-    number: "50+",
-    label: "Projects Completed",
-  },
-  {
-    number: "20+",
-    label: "Happy Clients",
-  },
-  {
-    number: "5+",
-    label: "Awards Won",
-  },
-];
 
 const CARDS = [
   {
@@ -144,19 +126,22 @@ export default function About() {
         {/* ── Main Grid ── */}
         <div className="about__grid">
 
-          {/* Left: Image Block */}
-          <div className="about__image-block reveal reveal--left">
+         <div className="about__image-block reveal reveal--left">
+          <div className="about__image-frame">
 
-            <div className="about__image-frame">
-              <img
-                src={aboutImage}
-                alt="About Alex Johnson"
-                className="about__image"
-              />
+          <div className="about__image-ring about__image-ring--outer"></div>
 
-              <div className="about__image-border" />
-            </div>
-          </div>
+          <div className="about__image-ring about__image-ring--inner"></div>
+
+        <img
+         src={aboutImage}
+         alt="About Disha Samanta"
+         className="about__image"
+       />
+
+      <div className="about__image-border"></div>
+    </div>
+  </div>
 
           {/* Right: Text Block */}
           <div className="about__text-block">
